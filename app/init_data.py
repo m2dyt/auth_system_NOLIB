@@ -46,6 +46,7 @@ def init_access_rules():
         
         # Словарь прав для каждой роли
         # Формат: роль -> элемент -> права
+        # В permissions_map добавляем goods и orders
         permissions_map = {
             "admin": {
                 "users": {"all": True},
@@ -56,7 +57,7 @@ def init_access_rules():
             },
             "manager": {
                 "users": {"read_all": True},
-                "goods": {"read_all": True, "create": True, "update_all": True},
+                "goods": {"read_all": True, "create": True, "update_all": True, "delete_all": True},
                 "shops": {"read_all": True},
                 "orders": {"read_all": True, "update_all": True},
             },
@@ -105,6 +106,8 @@ def init_access_rules():
         print("Правила доступа созданы")
     finally:
         db.close()
+
+    
 
 def main():
     """Запуск инициализации данных."""

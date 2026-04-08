@@ -1,6 +1,6 @@
 import bcrypt
 import secrets
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.session import Session as SessionModel
 from app.core.config import settings
@@ -26,7 +26,7 @@ def generate_session_token() -> str:
 async def create_session(db: AsyncSession, user_id: int) -> SessionModel:
     """Создаёт новую сессию для пользователя."""
     token = generate_session_token()
-    expires_at = datetime.utcnow() + timedelta(days=settings.SESSION_EXPIRE_DAYS)
+    expires_at = datetime.now(timezone.utc) + timedelta(days=settings.SESSION_EXPIRE_DAYS)
     
     session = SessionModel(
         user_id=user_id,

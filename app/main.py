@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.api.v1 import auth_router, users_router
+from app.api.v1 import auth_router, users_router, goods_router, orders_router
 
 app = FastAPI(
     title="Auth System",
@@ -7,9 +7,10 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Подключаем роутеры
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(users_router, prefix="/api/v1")
+app.include_router(goods_router, prefix="/api/v1")
+app.include_router(orders_router, prefix="/api/v1")
 
 @app.get("/")
 async def root():

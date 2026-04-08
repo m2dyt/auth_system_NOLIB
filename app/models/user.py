@@ -22,5 +22,8 @@ class User(Base):
     role = relationship("Role", back_populates="users")
     sessions = relationship("Session", back_populates="user", cascade="all, delete-orphan")
     
+    goods = relationship("Goods", back_populates="owner", cascade="all, delete-orphan")
+    orders = relationship("Orders", back_populates="owner", cascade="all, delete-orphan")
+    
     def __repr__(self):
         return f"<User {self.email}>"
